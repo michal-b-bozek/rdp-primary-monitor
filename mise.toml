@@ -110,6 +110,9 @@ run = [
 
 [tasks."spdx:check"]
 description = "Check that every file has copyright and licence information (reuse lint, REUSE.toml)"
+# reuse lists the ignored files once, at its start, so a .lycheecache that docs:check writes later
+# counts as a file without a licence. When both run (check), docs:check goes first.
+wait_for = ["docs:check"]
 run = "reuse lint"
 
 [tasks."docs:check"]
