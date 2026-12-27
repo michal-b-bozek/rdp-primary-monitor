@@ -1,6 +1,6 @@
 # 4. Snapshot and restore windows
 
-- **Status:** accepted; Last amended: 2026-10-26
+- **Status:** accepted; Last amended: 2026-12-27
 - **Date:** 2026-10-12
 - **Deciders:** Michał Bogusław Bożek (maintainer)
 - **Related:** builds on [ADR-0002](0002-match-the-virtual-monitor.md) (the session's monitor) and
@@ -93,6 +93,11 @@ with `move_to_monitor()` only, so it keeps its workspace and its states.
 > the primary. Found in the release test protocol in the test VMs. The gather code
 > (`src/lib/gather.js`, `src/lib/session.js`) and `docs/design.md`'s gathering step change with
 > this.
+>
+> **Amendment (2026-12-27).** GNOME Shell 51.2 does the same as 50 with a window the gather leaves
+> out: it loses its workspace after the disconnect. With gathering off, 49.10, 50.7 and 51.2 all
+> move the windows of the other monitor onto the primary. Found in the test protocol in the test
+> VMs.
 
 Explicitly not the frame in global coordinates: a layout change during the session would put the
 window somewhere else on its monitor, or off it.
