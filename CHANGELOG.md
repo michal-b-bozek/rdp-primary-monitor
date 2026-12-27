@@ -9,6 +9,15 @@ project adheres to [Semantic Versioning 2.0](https://semver.org/spec/v2.0.0.html
 
 <!-- cocogitto inserts each release below this separator (cog bump); keep it. -->
 - - -
+## [0.2.0] - 2026-12-27
+
+### Added
+
+- Support for GNOME Shell 51 (Fedora 45), next to 49 and 50; on stock GNOME 51 a screen lock ends the RDP session, as on 49 and 50.
+- Signed build provenance for the release zip: `gh attestation verify` shows that this repository's release workflow built it.
+
+- - -
+
 ## [0.1.0] - 2026-10-26
 
 ### Added
@@ -23,5 +32,6 @@ project adheres to [Semantic Versioning 2.0](https://semver.org/spec/v2.0.0.html
 
 - - -
 
-[Unreleased]: https://github.com/michal-b-bozek/rdp-primary-monitor/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/michal-b-bozek/rdp-primary-monitor/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/michal-b-bozek/rdp-primary-monitor/releases/tag/v0.2.0
 [0.1.0]: https://github.com/michal-b-bozek/rdp-primary-monitor/releases/tag/v0.1.0
