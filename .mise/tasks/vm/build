@@ -2,8 +2,8 @@
 # SPDX-FileCopyrightText: 2026 Michał Bogusław Bożek
 # SPDX-License-Identifier: MIT
 #MISE description="Build a test VM from scratch (Fedora network install + kickstart); ends powered off"
-#USAGE arg "<vm>" help="f43 (Fedora 43, GNOME 49) or f44 (Fedora 44, GNOME 50)" {
-#USAGE   choices "f43" "f44"
+#USAGE arg "<vm>" help="f43 (Fedora 43, GNOME 49), f44 (Fedora 44, GNOME 50) or f45 (Fedora 45, GNOME 51)" {
+#USAGE   choices "f43" "f44" "f45"
 #USAGE }
 #
 # A qemu:///session domain: no root, no ISO; the installer and packages come from the Fedora
@@ -79,6 +79,7 @@ generate_credentials() {
 
 main() {
   rdppm_vm_resolve "${usage_vm:?}"
+  rdppm_vm_resolve_install_tree
   rdppm_require_cmd virsh virt-install passt openssl ssh-keygen
 
   rdppm_vm_lookup

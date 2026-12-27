@@ -2,8 +2,8 @@
 # SPDX-FileCopyrightText: 2026 Michał Bogusław Bożek
 # SPDX-License-Identifier: MIT
 #MISE description="Connect to a running test VM's Desktop Sharing with FreeRDP (opens a window)"
-#USAGE arg "<vm>" help="f43 (Fedora 43, GNOME 49) or f44 (Fedora 44, GNOME 50)" {
-#USAGE   choices "f43" "f44"
+#USAGE arg "<vm>" help="f43 (Fedora 43, GNOME 49), f44 (Fedora 44, GNOME 50) or f45 (Fedora 45, GNOME 51)" {
+#USAGE   choices "f43" "f44" "f45"
 #USAGE }
 #USAGE flag "--size <size>" default="1920x1080" help="Client size, WIDTHxHEIGHT; becomes the virtual monitor's mode"
 #

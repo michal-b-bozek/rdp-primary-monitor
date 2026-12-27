@@ -2,8 +2,8 @@
 # SPDX-FileCopyrightText: 2026 Michał Bogusław Bożek
 # SPDX-License-Identifier: MIT
 #MISE description="Open a shell (or run a command) in a test VM as the tester user"
-#USAGE arg "<vm>" help="f43 (Fedora 43, GNOME 49) or f44 (Fedora 44, GNOME 50)" {
-#USAGE   choices "f43" "f44"
+#USAGE arg "<vm>" help="f43 (Fedora 43, GNOME 49), f44 (Fedora 44, GNOME 50) or f45 (Fedora 45, GNOME 51)" {
+#USAGE   choices "f43" "f44" "f45"
 #USAGE }
 #USAGE arg "[command]" var=#true help="Command to run in the guest instead of a login shell; ssh joins the words with spaces, so quote for the guest shell"
 set -euo pipefail

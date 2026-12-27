@@ -97,6 +97,14 @@ lock-after=false
 EOF
 chmod 0700 /home/tester/.local/share/keyrings
 chmod 0600 /home/tester/.local/share/keyrings/*
+# Fedora 45's oo7 replaces gnome-keyring. It migrates this keyring to an encrypted one, and an
+# autologin leaves that locked unless this credential unlocks it. The password protects nothing
+# (throwaway VM); an empty one never reaches the daemon. Earlier releases have no such unit.
+mkdir -p /etc/systemd/user/oo7-daemon.service.d
+cat > /etc/systemd/user/oo7-daemon.service.d/10-rdppm.conf << 'EOF'
+[Service]
+SetCredential=oo7.keyring-encryption-password:rdppm
+EOF
 
 mkdir -p /home/tester/.config/autostart
 cat > /home/tester/.config/autostart/rdppm-guest-setup.desktop << 'EOF'

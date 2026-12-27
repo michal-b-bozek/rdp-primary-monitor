@@ -145,7 +145,10 @@ export default class Probe extends Extension {
 
   /** @override */
   enable() {
-    this.#keyboard = Clutter.get_default_backend()
+    // Clutter.get_default_backend() is gone in GNOME 51.
+    this.#keyboard = global.stage
+      .get_context()
+      .get_backend()
       .get_default_seat()
       .create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE)
     this.#exported = Gio.DBusExportedObject.wrapJSObject(INTERFACE, {
@@ -234,7 +237,7 @@ export default class Probe extends Extension {
         break
       }
       case 'maximize':
-        // Mutter 49 and 50: maximize() means both directions.
+        // Mutter 49 to 51: maximize() means both directions.
         if (operation.flags === undefined || operation.flags === 3) {
           window.maximize()
         } else if (operation.flags === 1) {

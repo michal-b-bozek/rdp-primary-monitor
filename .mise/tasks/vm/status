@@ -29,6 +29,7 @@ main() {
   rdppm_require_cmd virsh
   show f43
   show f44
+  show f45
 }
 
 main "$@"

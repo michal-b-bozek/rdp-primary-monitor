@@ -34,18 +34,38 @@ rdppm_vm_resolve() {
       RDPPM_VM_RDP_PORT=13350
       RDPPM_VM_SSH_PORT=13250
       ;;
+    f45)
+      RDPPM_VM_RELEASE=45
+      # osinfo-db has no fedora45 entry yet.
+      RDPPM_VM_OSINFO=fedora-unknown
+      RDPPM_VM_RDP_PORT=13351
+      RDPPM_VM_SSH_PORT=13251
+      ;;
     *)
-      printf 'error: unknown test VM %q (expected f43 or f44)\n' "$1" >&2
+      printf 'error: unknown test VM %q (expected f43, f44 or f45)\n' "$1" >&2
       return 2
       ;;
   esac
   RDPPM_VM_NAME="rdppm-$1"
   RDPPM_VM_STATE_DIR="${RDPPM_STATE_ROOT}/${RDPPM_VM_NAME}"
-  # The installer boots from this tree and the kickstart installs from it.
-  RDPPM_VM_INSTALL_TREE="https://dl.fedoraproject.org/pub/fedora/linux/releases/${RDPPM_VM_RELEASE}/Everything/x86_64/os/"
   # shellcheck disable=SC2034  # read by the sourcing task
   readonly RDPPM_VM_RELEASE RDPPM_VM_OSINFO RDPPM_VM_RDP_PORT RDPPM_VM_SSH_PORT RDPPM_VM_NAME \
-    RDPPM_VM_STATE_DIR RDPPM_VM_INSTALL_TREE
+    RDPPM_VM_STATE_DIR
+}
+
+# rdppm_vm_resolve_install_tree — set RDPPM_VM_INSTALL_TREE, after rdppm_vm_resolve. The installer
+# boots from this tree and the kickstart installs from it. RDPPM_FEDORA_RELEASES names a faster
+# mirror's releases/ directory. Only vm:build needs it, so a bad value stops no other task.
+rdppm_vm_resolve_install_tree() {
+  local LC_ALL=C # the ranges below mean ASCII only
+  local releases="${RDPPM_FEDORA_RELEASES:-https://dl.fedoraproject.org/pub/fedora/linux/releases}"
+  # The kickstart takes it unquoted, so whitespace in it would add installer options.
+  if [[ ! "${releases}" =~ ^https?://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._~:/%+-]*)?$ ]]; then
+    printf 'error: RDPPM_FEDORA_RELEASES must be one plain http(s) URL, got %q\n' "${releases}" >&2
+    return 64
+  fi
+  # shellcheck disable=SC2034  # read by the sourcing task
+  readonly RDPPM_VM_INSTALL_TREE="${releases%/}/${RDPPM_VM_RELEASE}/Everything/x86_64/os/"
 }
 
 rdppm_virsh() {
