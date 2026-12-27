@@ -75,8 +75,8 @@ run = [
 ]
 
 [tasks.typecheck]
-description = "Type-check the JavaScript against the GNOME Shell 49 and 50 types"
-depends = ["typecheck:49", "typecheck:50"]
+description = "Type-check the JavaScript against the GNOME Shell 49, 50 and 51 types"
+depends = ["typecheck:49", "typecheck:50", "typecheck:51"]
 
 # One tsc program per GNOME Shell release; .mise/tasks/typecheck/release runs it and checks
 # that the program loaded no other release's types.
@@ -87,6 +87,10 @@ run = [{ task = "typecheck:release 49" }]
 [tasks."typecheck:50"]
 description = "Type-check against the GNOME Shell 50 types (tsc, tsconfig.gnome50.json)"
 run = [{ task = "typecheck:release 50" }]
+
+[tasks."typecheck:51"]
+description = "Type-check against the GNOME Shell 51 types (tsc, tsconfig.gnome51.json)"
+run = [{ task = "typecheck:release 51" }]
 
 [tasks.test]
 description = "Run the tests in GJS (tests/run.js, the host's gjs)"

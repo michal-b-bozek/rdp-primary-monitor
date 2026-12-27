@@ -4,7 +4,7 @@
 //
 // - Type-aware rules run on .js files: tsconfig.json type-checks them (checkJs) against the
 //   @girs GNOME types, so typescript-eslint's project service can see their types. It reads
-//   tsconfig.json only, so type-aware rules see the GNOME Shell 49 types; tsc checks 50.
+//   tsconfig.json only, so type-aware rules see the GNOME Shell 49 types; tsc checks 50 and 51.
 // - Rules that need TypeScript syntax are off for .js (they cannot be satisfied by JSDoc).
 // - eslint-plugin-import-x replaces eslint-plugin-import: the latter has no ESLint 10
 //   support and ESLint 9 is end-of-life.
@@ -314,9 +314,9 @@ export default defineConfig(
     },
   },
   {
-    // The GNOME Shell 50 ambient types are outside tsconfig.json (one ambient set per tsc
+    // The GNOME Shell 50 and 51 ambient types are outside tsconfig.json (one ambient set per tsc
     // program), so the project service cannot type them; they hold only imports.
-    files: ['types50/**/*.d.ts'],
+    files: ['types50/**/*.d.ts', 'types51/**/*.d.ts'],
     extends: [tseslint.configs.disableTypeChecked],
     languageOptions: { parserOptions: { projectService: false } },
   },

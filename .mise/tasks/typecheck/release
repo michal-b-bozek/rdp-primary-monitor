@@ -4,14 +4,14 @@
 #MISE description="Type-check against one GNOME Shell release's types and fail if tsc loads another release's"
 #MISE hide=true
 #USAGE arg "<release>" help="GNOME Shell release" {
-#USAGE   choices "49" "50"
+#USAGE   choices "49" "50" "51"
 #USAGE }
 set -euo pipefail
 shopt -s inherit_errexit
 IFS=$'\n\t'
 
-# A tsc program that loads both releases' ambient types passes silently (tsconfig.gnome50.json
-# says why), so its file list must not name the other release's packages. The patterns match
+# A tsc program that loads two releases' ambient types passes silently (tsconfig.gnome50.json
+# says why), so its file list must not name another release's packages. The patterns match
 # pnpm store paths (node_modules/.pnpm/@girs+<name>@<version>/); finding no package of its own
 # release fails too, so a store layout the patterns cannot read does not pass.
 main() {
@@ -21,15 +21,20 @@ main() {
     49)
       config="tsconfig.json"
       own='@girs\+gnome-shell@49\.'
-      other='@girs\+(gnome-shell@50\.|[a-z-]+-18@)'
+      other='@girs\+(gnome-shell@5[01]\.|[a-z-]+-(18|51)@)'
       ;;
     50)
       config="tsconfig.gnome50.json"
       own='@girs\+gnome-shell@50\.'
-      other='@girs\+(gnome-shell@49\.|[a-z-]+-17@)'
+      other='@girs\+(gnome-shell@(49|51)\.|[a-z-]+-(17|51)@)'
+      ;;
+    51)
+      config="tsconfig.gnome51.json"
+      own='@girs\+gnome-shell@51\.'
+      other='@girs\+(gnome-shell@(49|50)\.|[a-z-]+-1[78]@)'
       ;;
     *)
-      printf 'error: unknown GNOME Shell release %s (expected 49 or 50)\n' "${release}" >&2
+      printf 'error: unknown GNOME Shell release %s (expected 49, 50 or 51)\n' "${release}" >&2
       exit 64
       ;;
   esac
