@@ -35,7 +35,7 @@ jobs:
       prerelease: ${{ steps.tag.outputs.prerelease }}
     # gnome-extensions pack comes from the newest Fedora in ci.yml's matrix (move both together).
     # The zip holds only sources, so the Shell version does not change it.
-    container: registry.fedoraproject.org/fedora:44
+    container: registry.fedoraproject.org/fedora:45
     steps:
       # git before checkout (see ci.yml); gnome-extensions comes with gnome-shell.
       - name: Install the host tools
