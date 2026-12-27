@@ -222,7 +222,7 @@ the window moves onto the primary monitor from another or the setting changes.
 
 The extension runs in the `user` and `unlock-dialog` session modes, so locking the screen does not
 disable it ([ADR-0005](architecture/decisions/0005-keep-the-session-through-the-lock-screen.md)).
-This matters only where the RDP session itself survives the lock. Stock GNOME 49 and 50 end the RDP
+This matters only where the RDP session itself survives the lock. Stock GNOME 49 to 51 end the RDP
 session when the screen locks, so there a lock is a disconnect and the windows are restored at
 unlock.
 

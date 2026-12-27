@@ -10,7 +10,7 @@ moved window back.
 In `extend` mode the primary monitor stays a physical one, so the top bar, the Alt+Tab switcher,
 notifications and the open windows stay on screens the remote user cannot see. In my use, making
 the virtual monitor primary by hand in Settings → Displays did not persist from one remote session
-to the next. GNOME Remote Desktop 50 has no option for it. The
+to the next. GNOME Remote Desktop has no option for it. The
 [upstream request](https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/issues/133) was closed as
 a duplicate of [#91](https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/issues/91), which is
 still open. Remote Login gives the client a separate session, not the one running at the workstation.
@@ -34,13 +34,13 @@ and I don't plan to submit it there:
 
 - The code was written entirely with an AI coding assistant (Claude Code). I am not a JavaScript
   or GNOME Shell developer, so I could not defend it in an extensions.gnome.org review.
-- There is no support or roadmap. It runs daily on my workstation with GNOME Shell 50; CI checks
-  it against GNOME Shell 49 and 50.
+- There is no support or roadmap. It runs daily on my workstation with GNOME Shell 51; CI checks
+  it against GNOME Shell 49, 50 and 51.
 - You are welcome to use, fork or republish it under the [MIT licence](LICENSE).
 
 ## Requirements
 
-- GNOME Shell 49 or 50, Wayland session.
+- GNOME Shell 49, 50 or 51, Wayland session.
 - GNOME Desktop Sharing (RDP) with
   `gsettings set org.gnome.desktop.remote-desktop.rdp screen-share-mode extend`.
 

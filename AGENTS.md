@@ -1,6 +1,6 @@
 # RDP Primary Monitor
 
-GNOME Shell extension (`rdp-primary-monitor@michal-b-bozek.github.io`, GNOME Shell 49 and 50, MIT)
+GNOME Shell extension (`rdp-primary-monitor@michal-b-bozek.github.io`, GNOME Shell 49 to 51, MIT)
 that makes a Desktop Sharing RDP client's virtual monitor primary while it is connected. Behaviour:
 [README.md](README.md) and [docs/design.md](docs/design.md). Plain ESM JavaScript; Node and pnpm
 exist only for lint, format and type-checking.
