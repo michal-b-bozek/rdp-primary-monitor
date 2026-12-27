@@ -36,11 +36,21 @@ import { createRecord, glibTimers, trackWindows } from './lib/tracking.js'
  *   pushes when the lock screen comes up and pops at unlock.
  * - `updated` follows every mode change.
  *
- * See js/ui/sessionMode.js and js/ui/screenShield.js, GNOME Shell 49 and 50.
+ * See js/ui/sessionMode.js and js/ui/screenShield.js, GNOME Shell 49 to 51.
  *
  * @typedef {object} SessionMode
  * @property {boolean} isLocked
  * @property {(signal: 'updated', callback: () => void) => number} connect
+ * @property {(id: number) => void} disconnect
+ */
+
+/**
+ * The part of `Main.layoutManager` used here: the Shell types of 49 and 50 do
+ * not list its `monitors-changed` signal. See js/ui/layout.js, GNOME Shell 49
+ * to 51.
+ *
+ * @typedef {object} LayoutManager
+ * @property {(signal: 'monitors-changed', callback: () => void) => number} connect
  * @property {(id: number) => void} disconnect
  */
 
@@ -150,11 +160,12 @@ export default class RdpPrimaryMonitor extends Extension {
     undo.push(() => {
       sessionMode.disconnect(modeId)
     })
-    const monitorsId = Main.layoutManager.connect('monitors-changed', () => {
+    const layoutManager = shellLayoutManager()
+    const monitorsId = layoutManager.connect('monitors-changed', () => {
       session.monitorsChanged()
     })
     undo.push(() => {
-      Main.layoutManager.disconnect(monitorsId)
+      layoutManager.disconnect(monitorsId)
     })
 
     session.begin(locked)
@@ -243,4 +254,14 @@ function shellSessionMode() {
   // reason: @girs/gnome-shell 49 declares Main.sessionMode as `any`; the
   // members SessionMode lists are the Shell's own (see its typedef).
   return /** @type {SessionMode} */ (mode)
+}
+
+/**
+ * @returns {LayoutManager} `Main.layoutManager`, typed.
+ */
+function shellLayoutManager() {
+  /** @type {unknown} */
+  const manager = Main.layoutManager
+  // reason: see the typedef; the signal and the members are the Shell's own.
+  return /** @type {LayoutManager} */ (manager)
 }
