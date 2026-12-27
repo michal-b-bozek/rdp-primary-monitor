@@ -2,8 +2,8 @@
 # SPDX-FileCopyrightText: 2026 Michał Bogusław Bożek
 # SPDX-License-Identifier: MIT
 #MISE description="Boot a test VM and wait until its Desktop Sharing (RDP) server listens"
-#USAGE arg "<vm>" help="f43 (Fedora 43, GNOME 49) or f44 (Fedora 44, GNOME 50)" {
-#USAGE   choices "f43" "f44"
+#USAGE arg "<vm>" help="f43 (Fedora 43, GNOME 49), f44 (Fedora 44, GNOME 50) or f45 (Fedora 45, GNOME 51)" {
+#USAGE   choices "f43" "f44" "f45"
 #USAGE }
 set -euo pipefail
 shopt -s inherit_errexit
