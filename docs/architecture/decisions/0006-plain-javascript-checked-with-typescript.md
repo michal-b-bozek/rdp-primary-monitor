@@ -1,6 +1,6 @@
 # 6. Plain JavaScript, checked with TypeScript
 
-- **Status:** accepted; Last amended: 2026-10-15
+- **Status:** accepted; Last amended: 2026-12-23
 - **Date:** 2026-10-13
 - **Deciders:** Michał Bogusław Bożek (maintainer)
 - **Related:** builds on [ADR-0001](0001-record-architecture-decisions.md), which names this
@@ -75,6 +75,21 @@ through a JSDoc type declared for it in the project and a runtime check, never t
 > Adds `types50/ambient.d.ts`, `tsconfig.gnome50.json` and `.mise/tasks/typecheck/release`; changes
 > `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `eslint.config.js`, `mise.toml`,
 > `README.md` and `AGENTS.md`.
+
+> **Amendment (2026-12-23).** GNOME Shell 51 (Fedora 45) is supported as well, so there is a third
+> program: `typecheck:51`, with the pinned `@girs/gnome-shell-51`, `types51/ambient.d.ts` and
+> `tsconfig.gnome51.json`. `.mise/tasks/typecheck/release` fails a run that loads the types of
+> either other release. The 51 types depend on `@girs/*` 5.6, so every `@girs` library in
+> `pnpm-workspace.yaml` moves from 4.9.0 to 5.6.0 together; tsc still sees one copy of each.
+>
+> From 5.6, `connect()` accepts only the signals a class declares, and the 49 and 50 Shell types
+> declare none for `LayoutManager`. `src/extension.js` therefore reads `Main.layoutManager` through
+> a project-declared type with its `monitors-changed` signal, as it does `Main.sessionMode`.
+>
+> The types do not show every removal: `@girs/clutter-51` 5.6.0 still declares
+> `Clutter.get_default_backend()`, which GNOME 51 no longer has. The test VMs found that one.
+>
+> This also changes `package.json`, `pnpm-lock.yaml`, `eslint.config.js` and `mise.toml`.
 
 Explicitly not untyped JavaScript: the spike's removed and changed Mutter calls would reach the
 compositor unnoticed. Revisit if the `@girs/*` packages stop following GNOME releases.

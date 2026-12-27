@@ -1,0 +1,16 @@
+// SPDX-FileCopyrightText: 2026 Michał Bogusław Bożek
+// SPDX-License-Identifier: MIT
+// The GNOME Shell 51 type-check: tsconfig.json's options against the 51 ambient types
+// (types51/). Each program loads exactly one ambient set. With both, tsc reports nothing under
+// skipLibCheck and one set silently wins, depending on the order tsc reads the files.
+// `extends` does not merge arrays. Keep `include` in step with tsconfig.json, with types51/ in
+// place of types/.
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/**/*.js",
+    "tests/**/*.js",
+    "tools/**/*.js",
+    "types51/**/*.d.ts"
+  ]
+}
