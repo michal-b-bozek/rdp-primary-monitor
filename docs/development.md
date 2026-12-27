@@ -23,8 +23,8 @@ Some tasks use host tools that mise cannot pin:
 
 - **Tests** are `tests/**/*.test.js`, run by `tests/run.js`. The D-Bus tests start a private
   `dbus-daemon` and never touch the session bus.
-- **Types:** `typecheck` checks the sources against the GNOME Shell 49 and 50 types in separate
-  runs; ESLint's type-aware rules see the 49 types only. An API only one release has goes through
+- **Types:** `typecheck` checks the sources against the GNOME Shell 49, 50 and 51 types in separate
+  runs; ESLint's type-aware rules see the 49 types only. An API that a release lacks goes through
   a JSDoc `Partial<…>` cast and a `typeof` check
   ([ADR-0006](architecture/decisions/0006-plain-javascript-checked-with-typescript.md)).
 - **Licence headers:** a new file starts with the `SPDX-FileCopyrightText` and
@@ -38,15 +38,18 @@ Some tasks use host tools that mise cannot pin:
 
 ## Test VMs
 
-The `vm:*` tasks build disposable Fedora 43 (GNOME 49) and Fedora 44 (GNOME 50) VMs with Desktop
-Sharing in `extend` mode, in the unprivileged libvirt session. They need KVM, with no VirtualBox
-VM running, and these Fedora packages: `libvirt-daemon-kvm`, `libvirt-client`, `virt-install`,
-`passt`, `openssh-clients`, `openssl` and `freerdp`.
+The `vm:*` tasks build disposable Fedora 43 (GNOME 49), Fedora 44 (GNOME 50) and Fedora 45
+(GNOME 51) VMs with Desktop Sharing in `extend` mode, in the unprivileged libvirt session. They
+need KVM, with no VirtualBox VM running, and these Fedora packages: `libvirt-daemon-kvm`,
+`libvirt-client`, `virt-install`, `passt`, `openssh-clients`, `openssl` and `freerdp`.
 
 ```sh
 mise run vm:build f43     # install from the Fedora mirrors; ends powered off
 mise run vm:start f43     # boot and wait for Desktop Sharing
 mise run vm:connect f43   # RDP client window; the guest gains a virtual monitor
 ```
+
+If `dl.fedoraproject.org` is slow, set `RDPPM_FEDORA_RELEASES` to the `releases/` directory of a
+[Fedora mirror](https://mirrormanager.fedoraproject.org/) for `vm:build`.
 
 Before a release, run the [manual test protocol](testing.md).

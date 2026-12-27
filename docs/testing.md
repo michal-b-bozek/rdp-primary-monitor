@@ -1,20 +1,20 @@
 # Manual test protocol
 
-Run this before every release, on GNOME Shell 49 and 50. `mise run test` checks the logic against a
+Run this before every release, on GNOME Shell 49, 50 and 51. `mise run test` checks the logic against a
 fake desk and a fake Mutter; this protocol checks what only a real Shell, a real Mutter and real
 monitors show. A **Check** must hold, or the case fails; a **Record** is an
 observation to write down.
 
 ## Where each case runs
 
-- **Test VMs** (`f43` for 49, `f44` for 50): cases 1–4, 7 and 8; case 4 only without "Allow
+- **Test VMs** (`f43` for 49, `f44` for 50, `f45` for 51): cases 1–4, 7 and 8; case 4 only without "Allow
   Locked Remote Desktop", which the VMs do not have. Case 1's step 4 (resizing the client window)
   and the tiling in step 5 run on the workstation: `vm:connect` opens a fixed-size client, and the
   probe cannot tile.
 - **A workstation with real monitors:** every case. Case 5 needs a dock, case 6 a client machine
   with two monitors, case 9 two monitors on the workstation.
 
-Run the VM cases on both releases; run the workstation cases on the release the workstation has.
+Run the VM cases on every release; run the workstation cases on the release the workstation has.
 Write down, per release: `gnome-shell --version`, where each case ran, and pass or what differed.
 
 ## Before you start
@@ -29,7 +29,7 @@ your own shell expands nothing in it, especially `~`.
 2. Install it so that it is enabled **at login**: the Shell can disable and re-enable an extension
    enabled during the session at the first lock, which would upset case 4
    ([design, Lifecycle](design.md#lifecycle-inside-the-shell)).
-   - **Test VM** (here `f44`; the same for `f43`):
+   - **Test VM** (here `f44`; the same for `f43` and `f45`):
 
      ```sh
      mise run vm:start f44
@@ -246,4 +246,4 @@ trigger to revisit the ADR.
 ## After the run
 
 Turn the debug lines off. Before releasing, record any failed check and anything the design does
-not describe; a difference between 49 and 50 goes into the ADR that covers it.
+not describe; a difference between releases goes into the ADR that covers it.
